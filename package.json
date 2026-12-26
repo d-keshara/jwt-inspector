@@ -1,0 +1,11 @@
+{
+  "name": "jwt-inspector",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Decodes a JSON Web Token in the browser and explains weak settings",
+  "author": "Dhananjana Keshara (D. Kezara)",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test"
+  }
+}

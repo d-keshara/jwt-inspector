@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- Blocks everything except this page's own scripts and styles. No network connections. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Paste a JSON Web Token to read it and see weak settings. The token stays on this device.">
+  <meta name="author" content="Dhananjana Keshara (D. Kezara)">
+  <title>JWT Inspector</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="js/decode.js"></script>
+  <script defer src="js/meanings.js"></script>
+  <script defer src="js/rules.js"></script>
+  <script defer src="js/inspect.js"></script>
+  <script defer src="js/examples.js"></script>
+  <script defer src="js/page.js"></script>
+</head>
+<body>
+  <header>
+    <h1>JWT Inspector</h1>
+    <p>Runs on this device. Tokens are never sent or saved.</p>
+  </header>
+  <main>
+    <div class="workspace">
+      <!-- page.js hides this when everything has loaded. -->
+      <p id="not-ready"><strong>The inspector has not started, so no token can be checked. Turn on JavaScript, or open this page in Chrome or Edge.</strong></p>
+
+      <form id="token-form">
+        <label for="token-input">Token</label>
+        <!-- Spell check is off because some browsers send the text to an online service. -->
+        <textarea id="token-input" rows="9" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" aria-describedby="token-help"></textarea>
+        <p id="token-help">A working token is like a password. Use a test token if you can, and do not share a real one.</p>
+        <div class="actions">
+          <button type="submit" class="primary">Inspect</button>
+          <button type="button" id="clear-button">Clear</button>
+        </div>
+      </form>
+
+      <section aria-labelledby="examples-title">
+        <h2 id="examples-title">Made-up samples</h2>
+        <ul id="examples"></ul>
+      </section>
+    </div>
+
+    <div class="output">
+      <section id="intro" aria-labelledby="intro-title">
+        <h2 id="intro-title">See what is inside a JSON Web Token</h2>
+        <p>Paste a token, an Authorization header or text that contains a token. You will see:</p>
+        <ul>
+          <li>the header and payload, with each name explained</li>
+          <li>when the token was issued and when it expires</li>
+          <li>weak settings, such as no signature, no expiry or a long lifetime</li>
+          <li>passwords and personal data that anyone with the token can read</li>
+        </ul>
+        <p><strong>Reading a token does not prove that it is genuine.</strong> This page does not verify the signature.</p>
+      </section>
+      <section id="result" aria-label="Result" hidden></section>
+    </div>
+  </main>
+  <footer>
+    <p>Version 1.0.0. Made by Dhananjana Keshara (D. Kezara). MIT License.</p>
+  </footer>
+</body>
+</html>

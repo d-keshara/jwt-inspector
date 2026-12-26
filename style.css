@@ -1,0 +1,154 @@
+:root {
+  --ink: #18202b;
+  --muted: #515c6b;
+  --line: #cfd5dd;
+  --panel: #f3f5f8;
+  --navy: #13294b;
+  --action: #14508c;
+  --strong: #a11d1d;
+  --check: #7a4b00;
+  --info: #3d4c5e;
+  --header: #a11d5c;
+  --payload: #14508c;
+  --signature: #0b6b4f;
+  --code: Consolas, Menlo, "DejaVu Sans Mono", monospace;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  margin: 0;
+  background: #fff;
+  color: var(--ink);
+  font: 1rem/1.55 system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+/* Page frame: input on the left, analysis on the right. */
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 2rem;
+  padding: 0.875rem 1.5rem;
+  background: var(--navy);
+  color: #fff;
+}
+
+header p { margin: 0; font-size: 0.9375rem; }
+main { display: grid; flex: 1; grid-template-columns: minmax(18rem, 25rem) minmax(0, 1fr); }
+.workspace { padding: 1.5rem; border-right: 1px solid var(--line); background: var(--panel); }
+.output { max-width: 62rem; padding: 1.5rem 2rem 3rem; }
+footer { padding: 0.75rem 1.5rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.875rem; }
+footer p { margin: 0; }
+
+h1 { margin: 0; font-size: 1.1875rem; line-height: 1.3; }
+h2 { margin: 0; font-size: 1.5rem; line-height: 1.25; }
+h3 { margin: 2rem 0 0.5rem; font-size: 1.0625rem; }
+p { margin: 0.5rem 0; }
+.output p, .output li { max-width: 44rem; }
+
+/* Input */
+label, #examples-title { display: block; font-size: 1rem; font-weight: 600; }
+#examples-title { margin-top: 2rem; }
+textarea, button { border-radius: 4px; color: inherit; font: inherit; }
+
+textarea {
+  display: block;
+  width: 100%;
+  margin-top: 0.375rem;
+  padding: 0.625rem;
+  border: 1px solid #6b7684;
+  background: #fff;
+  font-family: var(--code);
+  resize: vertical;
+}
+
+#token-help { color: var(--muted); font-size: 0.9375rem; }
+
+button { min-height: 2.75rem; padding: 0.5rem 1rem; border: 1px solid #6b7684; background: #fff; cursor: pointer; }
+button:hover { background: #e6ebf1; }
+button.primary { border-color: var(--action); background: var(--action); color: #fff; font-weight: 600; }
+button.primary:hover { background: #0e3d6c; }
+:focus-visible { outline: 3px solid #d97900; outline-offset: 2px; }
+h2:focus { outline: none; }
+
+.actions, #examples { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.actions { margin: 1rem 0; }
+#examples { margin: 0.5rem 0 0; padding: 0; list-style: none; }
+#examples button { padding: 0.375rem 0.75rem; font-size: 0.9375rem; }
+
+.note { padding-left: 0.75rem; border-left: 3px solid var(--line); }
+
+/* Four facts about the token */
+.facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 1.25rem 0 0; border: 1px solid var(--line); }
+.facts div { padding: 0.75rem 1rem; }
+.facts div + div { border-left: 1px solid var(--line); }
+.facts dt, .fact-note { color: var(--muted); font-size: 0.875rem; }
+.facts dd { margin: 0; overflow-wrap: anywhere; }
+.facts .value { font-size: 1.125rem; font-weight: 700; }
+.facts .warn { color: var(--strong); }
+
+/* Findings */
+.findings { margin: 0; padding: 0; border-bottom: 1px solid var(--line); list-style: none; }
+.findings li { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 0 1rem; max-width: none; padding: 1rem 0; border-top: 1px solid var(--line); }
+.findings h4, .findings .level { margin: 0; font-size: 1rem; }
+.findings p { margin: 0.25rem 0; }
+.level { color: var(--check); font-weight: 600; }
+.level.strong { color: var(--strong); }
+.level.info { color: var(--info); }
+.detail { font-weight: 600; }
+.reference { color: var(--muted); font-size: 0.9375rem; }
+
+/* The token, with a name under each part */
+.anatomy { display: flex; flex-wrap: wrap; gap: 0.75rem; padding: 1rem; border: 1px solid var(--line); }
+.part { display: flex; flex-direction: column; min-width: 0; padding-top: 0.375rem; border-top: 3px solid var(--signature); }
+.part code { color: var(--signature); font-weight: 700; }
+.part small { color: var(--muted); font-size: 0.8125rem; }
+.part-0 { border-color: var(--header); }
+.part-0 code { color: var(--header); }
+.part-1 { border-color: var(--payload); }
+.part-1 code { color: var(--payload); }
+
+/* Extra information */
+details { border-top: 1px solid var(--line); }
+table + details, p + details, .anatomy + details { margin-top: 2rem; }
+summary { padding: 0.75rem 0; font-weight: 600; cursor: pointer; }
+table { width: 100%; margin-bottom: 1rem; border-collapse: collapse; }
+th, td { padding: 0.5rem 1rem 0.5rem 0; border-top: 1px solid var(--line); text-align: left; vertical-align: top; }
+table { table-layout: fixed; }
+th { font-weight: 600; }
+th:first-child { width: 10rem; }
+th[scope="col"] { color: var(--muted); font-size: 0.875rem; }
+pre { overflow-x: auto; margin: 0 0 1rem; padding: 1rem; background: var(--panel); font: 0.9375rem/1.5 var(--code); }
+
+/* Long values must wrap, and right-to-left text must not reorder its neighbours. */
+code { font-family: var(--code); font-size: 0.9375rem; unicode-bidi: isolate; }
+code, .detail, th { overflow-wrap: anywhere; }
+
+@media (max-width: 64rem) {
+  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .facts div:nth-child(3) { border-left: 0; }
+  .facts div:nth-child(n + 3) { border-top: 1px solid var(--line); }
+}
+
+@media (max-width: 56rem) {
+  header { padding: 0.75rem 1rem; }
+  main { display: block; }
+  .workspace { padding: 1rem; border-right: 0; border-bottom: 1px solid var(--line); }
+  .output { padding: 1.5rem 1rem 2rem; }
+}
+
+/* On a phone the meaning goes under the value. */
+@media (max-width: 34rem) {
+  .findings li { grid-template-columns: minmax(0, 1fr); }
+  th:first-child { width: auto; }
+  tr { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); border-top: 1px solid var(--line); }
+  th, td { padding: 0.5rem 0.5rem 0.5rem 0; border-top: 0; }
+  td:nth-child(3) { grid-column: 2; padding-top: 0; color: var(--muted); font-size: 0.9375rem; }
+  th[scope="col"]:nth-child(3) { display: none; }
+}
